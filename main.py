@@ -17,6 +17,8 @@ def main() -> None:
     words = REVIEW.split()
     assert 1 <= len(words) <= 25, f"word count {len(words)} out of range"
     assert "\n" not in REVIEW, "entry must be a single line"
+    assert "http" not in REVIEW and "www." not in REVIEW, "entry must carry no links"
+    assert REVIEW.count(".") == 1 and REVIEW.endswith("."), "entry must be exactly one sentence"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(REVIEW)
